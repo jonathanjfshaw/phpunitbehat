@@ -23,6 +23,7 @@ trait BehatTestTrait  {
    * 
    * @dataProvider providerTestBehatScenario
    */
+  #[\PHPUnit\Framework\Attributes\DataProvider('providerTestBehatScenario')]
   public function testBehatScenario($scenario, $feature) {
     $this->assertBehatScenario($scenario, $feature);
   }
