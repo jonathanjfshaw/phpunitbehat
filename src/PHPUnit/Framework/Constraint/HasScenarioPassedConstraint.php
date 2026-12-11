@@ -156,7 +156,6 @@ TPL;
      */
     protected function modifyExceptionMessage(Exception &$exception, array $stepsSoFar) {
       $traceReflector = new \ReflectionProperty('Exception', 'message');
-      $traceReflector->setAccessible(true);
       $originalMessage = $traceReflector->getValue($exception);
       $stepResultsMessage = $this->stepResultsMessage($stepsSoFar);
       $modifiedMessage = "\n$stepResultsMessage\n\n$originalMessage";
@@ -206,7 +205,6 @@ TPL;
         $traceReflector = new \ReflectionProperty('Exception', 'trace');
         $fullTrace = $exception->getTrace();
       }
-      $traceReflector->setAccessible(true);
       $trace = $this->truncateTraceArray($fullTrace, $ceiling);
       $traceReflector->setValue($exception, $trace);
     }
@@ -269,7 +267,6 @@ TPL;
       if ($templateProperty !== null) {
           // Modify the snippet generator's template to remove reference to pending exception.
           $templateReflector = new \ReflectionProperty(get_class($this->snippetGenerator), $templateProperty);
-          $templateReflector->setAccessible(true);
           $templateReflector->setValue($this->snippetGenerator, $this->snippetTemplate);
       }
     }
